@@ -6,9 +6,6 @@ The goal of the project is to refactor current Rancher Auth control as a separat
 
 Details of the current auth framework so as to understand how can the separation be done.
 
-
-
-
 ### Different Auth Providers supported by cattle
 
 * OpenLDAP
