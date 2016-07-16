@@ -32,7 +32,7 @@ Details of the current auth framework so as to understand how can the separation
 * Each API handles specific auth provider configuration
 * POST /*config saves the config in “setting” table
 * Thus cattle /v1/settings API lists the auth specific settings
-* Each config is treated as an abstract resource in cattle and so has a **provider specific ConfigResourceManager **backing it for every provider, which handles the create/list of config “resource"
+* Each config is treated as an abstract resource in cattle and so has a **provider specific ConfigResourceManager** backing it for every provider, which handles the create/list of config “resource"
 * The config fields are defined in json files and the access control to the fields is defined in admin-auth.json
 
 ### About the /token API
