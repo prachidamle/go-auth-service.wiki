@@ -99,6 +99,10 @@ Goal is:
 * The existing /*config APIs will be deprecated most likely
 * Also, the config data stored in "settings" will be deprecated
 
+### Things still unknown
+* The process to launch the auth provider template and providing config data (domain/user/pass/redirect url etc)
+* How will cattle pass this config data back on service restart
+* What will be the steps to enable/disable "auth control" in UI
 
 
 
