@@ -69,8 +69,8 @@ Goal is:
 
 * go service will be stateless, no db 
 * The service will be started with 'provider' and 'config-file' start parameters. 
-* * The 'provider' parameter tells the service which auth provider is being instantiated. 
-* * The 'config-file' option will provide a path to a file that provides the configuration needed to connect to the backend provider.
+* The 'provider' parameter tells the service which auth provider is being instantiated. 
+* The 'config-file' option will provide a path to a file that provides the configuration needed to connect to the backend provider.
 
 * go service will expose following APIs:
 /token
