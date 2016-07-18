@@ -64,6 +64,7 @@ Details of the current auth framework so as to understand how can the separation
 Goal is: 
 * Refactor this auth system to a separate microservice 
 * Each auth provider should be a Catalog entry - this launches the service instance for that provider
+* Cattle will orchestrate the "enable"/"disable" the auth control
 
 ### go service design:
 
@@ -93,6 +94,11 @@ Goal is:
 * Each auth provider will be packaged into a catalog template and any config data the admin needs to enter will be added as the 'questions' to the catalog template
 * This will launch the provider as a microservice running in the system stack
 * If the service happens to die then on relaunch, it will start back with loading the config file. Cattle needs to provide the config data that admin had entered.
+
+### Backward Compatibility
+* The existing /*config APIs will be deprecated most likely
+* Also, the config data stored in "settings" will be deprecated
+
 
 
 
