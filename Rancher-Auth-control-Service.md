@@ -69,10 +69,16 @@ Goal is:
 ### go service design:
 
 * go service will be stateless, no db 
-* Expose following APIs:
-    1.   /token 
-    2.   /reload
-    3.   /identities
+* The service will be started with 'provider' and 'config-file' start parameters. 
+* * The 'provider' parameter tells the service which auth provider is being instantiated. 
+* * The 'config-file' option will provide a path to a file that provides the configuration needed to connect to the backend provider.
 
+* go service will expose following APIs:
+* * /token
+1.     2.   /reload
+1.     3.   /identities
 
+* /token API will authenticate the user against the auth provider and generate a JWT token
+ The JWT token will contain the list of identities (group ids and user id) that the user is associated with. It will also have a refresh_token which is needed to refresh the JWT token by connecting to the provider later on
 
+* 
