@@ -70,9 +70,9 @@ Goal is:
 
 * go service will be stateless, no db 
 * Expose following APIs:
-1.   /token 
-1.   /reload
-1.   /identities
+    1.   /token 
+    2.   /reload
+    3.   /identities
 
 
 
