@@ -65,7 +65,6 @@ Goal is:
 * Refactor this auth system to a separate microservice 
 * Each auth provider should be a Catalog entry - this launches the service instance for that provider
 
-
 ### go service design:
 
 * go service will be stateless, no db 
@@ -74,11 +73,27 @@ Goal is:
 * * The 'config-file' option will provide a path to a file that provides the configuration needed to connect to the backend provider.
 
 * go service will expose following APIs:
-* * /token
-* * /reload
-* * /identities
+/token
+/reload
+/identities
 
-* /token API will authenticate the user against the auth provider and generate a JWT token
- The JWT token will contain the list of identities (group ids and user id) that the user is associated with. It will also have a refresh_token which is needed to refresh the JWT token by connecting to the provider later on
+### About /token 
+* This API will authenticate the user against the auth provider and generate a JWT token
+* The JWT token will contain the list of identities (group ids and user id) that the user is associated with. It will also have a refresh_token which is needed to refresh the JWT token by connecting to the provider later on
+* Cattle will set a "expiry" date on the token and when it expires, will call /token again to refresh the token.
 
-* 
+### About /reload
+* This will re-read the config file and refresh the configuration needed to connect to the backend
+
+### About /identities
+* This will stay as-is and provide the list of identities a user account is associated with
+* It will also support the 'name' filter to search for specific user/group
+
+### Catalog templates and misc
+* Each auth provider will be packaged into a catalog template and any config data the admin needs to enter will be added as the 'questions' to the catalog template
+* This will launch the provider as a microservice running in the system stack
+* If the service happens to die then on relaunch, it will start back with loading the config file. Cattle needs to provide the config data that admin had entered.
+
+
+
+  
