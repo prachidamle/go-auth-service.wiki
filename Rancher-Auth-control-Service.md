@@ -75,8 +75,8 @@ Goal is:
 
 * go service will expose following APIs:
 * * /token
-1.     2.   /reload
-1.     3.   /identities
+* * /reload
+* * /identities
 
 * /token API will authenticate the user against the auth provider and generate a JWT token
  The JWT token will contain the list of identities (group ids and user id) that the user is associated with. It will also have a refresh_token which is needed to refresh the JWT token by connecting to the provider later on
