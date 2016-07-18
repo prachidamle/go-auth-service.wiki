@@ -1,6 +1,6 @@
 ## Goal
 
-The goal of the project is to refactor current Rancher Auth control as a separate go service
+The goal of the project is to refactor current Rancher Auth control as a separate go service that is launched from rancher Catalog.
 
 ## Existing Auth framework
 
@@ -59,14 +59,16 @@ Details of the current auth framework so as to understand how can the separation
 * Handled by each IdentityProvider, implements a search against the backend to look for a “user by name” and/or “group by name"
 
 
-## Refactoring Work Todo
+## Refactored auth framework
 
-Based on above details, following is a broad outline of work involved. 
+Goal is: 
+Refactor this auth system to a separate microservice 
+Each auth provider should be a Catalog entry - this launches the service instance for that provider
+
 
 ### Things to remain in cattle for backward compatibility:
 
-* To support the /*config and /token APIs in cattle, all ConfigManagers and TokenResourceManager has to stay with cattle
-* However these components can then delegate to the go-service that exposes equivalent APIs
+* Cattle will expose the /token API, however it delegates the call to the go-service that exposes equivalent API
 * Also APIAuthenticator and IdentityManager will call the service to getIdentities(Account)
 * Do we keep supporting the auth config exposed in /v1/settings?  If yes, store the config in settings db for the provider that is used after auth is enabled.
 
