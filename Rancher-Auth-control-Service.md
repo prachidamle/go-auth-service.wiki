@@ -62,20 +62,17 @@ Details of the current auth framework so as to understand how can the separation
 ## Refactored auth framework
 
 Goal is: 
-Refactor this auth system to a separate microservice 
-Each auth provider should be a Catalog entry - this launches the service instance for that provider
+* Refactor this auth system to a separate microservice 
+* Each auth provider should be a Catalog entry - this launches the service instance for that provider
 
 
-### Things to remain in cattle for backward compatibility:
+### go service design:
 
-* Cattle will expose the /token API, however it delegates the call to the go-service that exposes equivalent API
-* Also APIAuthenticator and IdentityManager will call the service to getIdentities(Account)
-* Do we keep supporting the auth config exposed in /v1/settings?  If yes, store the config in settings db for the provider that is used after auth is enabled.
+* go service will be stateless, no db 
+* Expose following APIs:
+1.   /token 
+1.   /reload
+1.   /identities
 
-### go service components:
 
-* Auth provider specific TokenCreator implementations to handle /token and return the JWT token
-* Auth provider specific IdentityProvider implementations to handle /identities?accountId=<> and /identities?name=
-* Auth provider specific *config APIs to retrieve/save config
-* go service will need a separate db  to store provider config and the auth_token generated for the account
 
